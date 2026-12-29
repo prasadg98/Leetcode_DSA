@@ -1,15 +1,24 @@
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
+    def maxProfit(self, prices: list[int]) -> int:
         left = 0
+        right = 0
         profit = 0
-        for right in range(1,len(prices)):
-            if prices[left] > prices[right]:
+
+        while right < len(prices):
+            if prices[right] < prices[left]:
                 left = right
             else:
-                diff = prices[right] - prices[left]
-                profit = max(profit, diff)
+                profit = max(profit, prices[right] - prices[left])
+            right += 1
+
+        return profit
+
+
+            
+                
+            
+            
+
+
         
-        if profit == 0:
-            return 0
-        else:
-            return profit
+        
